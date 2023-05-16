@@ -1,7 +1,9 @@
 #ifndef __LSL_INFO_H__
 #define __LSL_INFO_H__
 
+#include <string.h>
 
+#include "esp_timer.h"
 #include "mxml.h"
 
 #include "lsl_config.h"

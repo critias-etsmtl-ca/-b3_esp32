@@ -1,8 +1,11 @@
 #ifndef __LSL_SAMPLE_H__
 #define __LSL_SAMPLE_H__
 
-#include "../../LabStreamingLayer/Inc/lsl_config.h"
+#include "lsl_config.h"
+
 #include "esp_system.h"
+
+#include <string.h>
 
 #define PORT_OUTLET_BASE 1025 // from socket_utils.h
 #define RANGE_PORT_TCP 64000  // from socket_utils.h	

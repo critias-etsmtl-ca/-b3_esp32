@@ -1,10 +1,5 @@
-#include "../../LabStreamingLayer/Inc/lsl_synchronization.h"
+#include "../Inc/lsl_synchronization.h"
 
-#include <stdlib.h>
-#include <string.h>
-#include <esp_system.h>
-#include "esp_log.h"
-#include "esp_timer.h"
 
 static const char *TAG="LSL_Synchronization";
 

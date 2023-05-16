@@ -1,6 +1,4 @@
-#include "../../LabStreamingLayer/Inc/lsl_sample.h"
-
-#include <string.h>
+#include "../Inc/lsl_sample.h"
 
 //Define the data format in a code number. The format depend of the size in byte of the data. It is define in LSL API (common.h)
 char define_format (unsigned int data_size_byte){ 
@@ -101,8 +99,6 @@ lsl_sample_t GetFromFifo(lsl_sample_fifo_t* fifo)
 		else{
             fifo->index_get++;
         }
-                        
     }
-      
       return lsl_sample;
 }

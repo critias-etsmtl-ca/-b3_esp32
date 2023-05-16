@@ -1,13 +1,5 @@
-#include <string.h>
+#include "../Inc/lsl_info.h"
 
-#include "esp_timer.h"
-
-#include "../../LabStreamingLayer/Inc/lsl_info.h"
-
-
-
-
-#include "../../LabStreamingLayer/Inc/lsl_config.h"
 
 //Load the configuration of the outlet
 void lsl_info_constructor (lsl_info_t *lsl_info_s, lsl_channel_info_t *lsl_channel_info_1_s, lsl_channel_info_t *lsl_channel_info_2_s, char *name, char *type, int channel_count, double nominal_srate, unsigned int data_size_byte, char *source_id, char *version, char *v4address, int v4data_port, int v4service_port, char *v6address, int v6data_port, int v6service_port, char *uid, char *session_id, char *hostname, char *channel_1_label, char *channel_1_type, char *channel_1_unit, char *channel_2_label, char *channel_2_type, char *channel_2_unit){

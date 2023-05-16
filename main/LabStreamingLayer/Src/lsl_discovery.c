@@ -1,16 +1,4 @@
-#include "../../LabStreamingLayer/Inc/lsl_discovery.h"
-
-#include <stdint.h>
-#include <string.h>
-#include <math.h>
-#include <esp_system.h>
-
-#include "../../LabStreamingLayer/Inc/lsl_config.h"
-#include "../../LabStreamingLayer/Inc/lsl_sample.h"
-#include "esp_log.h"
-
-
-
+#include "../Inc/lsl_discovery.h"
 
 #define TEST
 
@@ -82,8 +70,7 @@ bool decode_streamfeed_query(char *rx_buffer, lsl_info_t *p_lsl_info){ //see tcp
 	}
 	p_version=strtok(NULL," ");
 	p_uid=strtok(NULL,"\r\n");
-	
-	
+
 	if(0!=strcmp(p_version,"110")){
 		ESP_LOGI(TAG,"Inlet version is not 1.10");
 		return false;
