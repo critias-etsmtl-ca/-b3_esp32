@@ -1,7 +1,9 @@
                    
 set(SOURCES
     Src/main.c
-    Src/sinus_generator.c
+    Src/signal_generator.c
+    Src/wifi_config.c
+    Src/tasks.c
     LabStreamingLayer/Src/lsl_discovery.c
     LabStreamingLayer/Src/lsl_info.c
     LabStreamingLayer/Src/lsl_sample.c

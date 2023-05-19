@@ -15,7 +15,6 @@
 typedef struct {
 	RingbufHandle_t buf_handle;
 	QueueSetHandle_t queue_set;
-	//xQueueSetMemberHandle member;
 	
 }RingBufferParam_t;
 /*-----------------------------------*/
@@ -26,16 +25,19 @@ typedef struct {
 /*LSL Connectivity*/
 #define LSL_DATA_PORT 16572 //TCP port for sample transmission
 #define LSL_SERVICE_PORT 16573 //UDP port for time synchronization
+
+
 #define LSL_DISCOVERY_PORT 16571 //UDP port for discovery 
 
+#define	ESP_NUM	"1"
 /*LSL info*/
-#define LSL_NAME "SINUS 1"
-#define LSL_TYPE "audio 1"
-#define	LSL_SOURCE "mic 1"
-#define	LSL_SESSION "default 1"
-#define	LSL_HOSTNAME "ESP32 01"
-#define	LSL_UID "test 1"
-#define LSL_RATE 1000
+#define LSL_NAME "SINUS"
+#define LSL_TYPE "audio"
+#define	LSL_SOURCE "mic"
+#define	LSL_SESSION "default"
+#define	LSL_HOSTNAME "ESP32"
+#define	LSL_UID "test"
+#define LSL_RATE 44100
 #define LSL_DATA_SIZE 2
 #define LSL_NB_CHANNEL 9
 //LSL streamfeed
@@ -51,7 +53,6 @@ typedef struct {
 #define LSL_CHANNEL_LABEL_2 "MIE"
 #define LSL_CHANNEL_TYPE_2 "audio"
 #define LSL_CHANNEL_UNIT_2 "mv"
-
 
 /* Ring buffer */
 #define RINGBUF_SIZE 1000

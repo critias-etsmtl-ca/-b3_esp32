@@ -1452,14 +1452,12 @@ mxml_load_data(
 	     /*
 	      * Use the callback to fill in the custom data...
 	      */
-
-              node = mxmlNewCustom(parent, NULL, NULL);
-
+          node = mxmlNewCustom(parent, NULL, NULL);
 	      if ((*global->custom_load_cb)(node, buffer))
 	      {
 	        mxml_error("Bad custom value '%s' in parent <%s> on line %d.", buffer, parent ? parent->value.element.name : "null", line);
-		mxmlDelete(node);
-		node = NULL;
+	        mxmlDelete(node);
+	        node = NULL;
 	      }
 	      break;
 	    }
