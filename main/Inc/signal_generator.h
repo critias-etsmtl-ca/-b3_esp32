@@ -16,7 +16,9 @@
 #include <lwip/netdb.h>
 #include <lwip/sockets.h>
 
-#define _SAMPLE_RATE 1
+#include	"lsl_config.h"
+
+#define _SAMPLE_RATE 44100
 
 
 

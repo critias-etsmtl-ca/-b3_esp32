@@ -31,15 +31,15 @@ typedef struct {
 
 #define	ESP_NUM	"1"
 /*LSL info*/
-#define LSL_NAME "SINUS"
-#define LSL_TYPE "audio"
-#define	LSL_SOURCE "mic"
+#define LSL_NAME "SINUS1"
+#define LSL_TYPE "audio1"
+#define	LSL_SOURCE "mic1"
 #define	LSL_SESSION "default"
-#define	LSL_HOSTNAME "ESP32"
-#define	LSL_UID "test"
+#define	LSL_HOSTNAME "ESP321"
+#define	LSL_UID "tes1t"
 #define LSL_RATE 44100
 #define LSL_DATA_SIZE 2
-#define LSL_NB_CHANNEL 9
+#define LSL_NB_CHANNEL 64
 //LSL streamfeed
 #define LSL_VERSION "110"
 #define LSL_BYTE_ORDER BYTE_ORDER //ESP32 use little endian

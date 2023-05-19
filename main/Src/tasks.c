@@ -193,46 +193,56 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 
 
 	ESP_LOGI(TAG_STREAM_DATA,"STREAM DATA TASK BEGIN");
+
+
     int sock=*((int*)data);
-    int NBSIN = LSL_NB_CHANNEL;
-    const size_t nb_read = (2*NBSIN)+9;
+
+    int NB_SAMPLE = 1;
+
+
+    int sample = (2*LSL_NB_CHANNEL)+9;
+    const size_t nb_read = sample* NB_SAMPLE ;
 	double time_acq;
-    char sample_buffer[(2*NBSIN)+9];
-	int16_t lsl_channel[NBSIN];
+    char sample_buffer[nb_read];
+	int16_t lsl_channel[LSL_NB_CHANNEL];
 	char format = define_format(2);	// Format LSL sur 2 octects
 	unsigned long int sincpt = 0;
-	int16_t SIN[NBSIN];
-	int freq = 10;
+	int freq = 100;
+	int j=0,i=0;
+
 
 	 for(;;) {
 
+
 		 sincpt++;
 
-		 for(int w = 0; w < NBSIN ;w++)
+		 for(int w = 1; w < LSL_NB_CHANNEL+1 ;w++)
 		 {
-			 int mult = w+1;
-			 //if(w==0) mult = 1; else mult = w+1;
-			 SIN[w]= sinus_16bits(sincpt,freq*mult);
-			 lsl_channel[w] = SIN[w];
+			 //SIN[w-1]= sinus_16bits(sincpt,freq*mult);
+			 lsl_channel[w-1] =sinus_16bits(sincpt,freq*w);
 		 }
 
 
-		 time_acq = esp_timer_get_time()/1000000.0;
 
-		/*for(i=0;i<2;i++)
-		{
-           if(i==0)	{ time_acq = esp_timer_get_time()/1000000.0; }
-           if(i==1) { time_acq = time_acq+0.005 ; }
-		}*/
+
+
 
         //CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
-		memcpy(&sample_buffer[0],&format,1);
-		memcpy(&sample_buffer[1],&time_acq,8);
-		for (int t=0;t<NBSIN;t++) { memcpy(&sample_buffer[9+(t*2)] ,&lsl_channel[t],2); }
-		//j+=23; // A changer pour plus de channel
-        send(sock,sample_buffer,nb_read,0);
-        //j=0;
+		for(i=0;i<NB_SAMPLE;i++)
+		{
+			time_acq = esp_timer_get_time()/1000000.0;
 
+			memcpy(&sample_buffer[j],&format,1);
+			memcpy(&sample_buffer[j+1],&time_acq,8);
+			for (int t=0;t<LSL_NB_CHANNEL;t++)
+			{
+				memcpy(&sample_buffer[j+9+(t*2)] ,&lsl_channel[t],2);
+			}
+			j+=sample;
+		}
+		send(sock,sample_buffer,nb_read,0);
+
+		j=0;
 	 }
     vTaskDelete(NULL);
 }
