@@ -196,7 +196,6 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 
 
     int sock=*((int*)data);
-
     int NB_SAMPLE = 1;
 
 
@@ -221,11 +220,6 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 			 //SIN[w-1]= sinus_16bits(sincpt,freq*mult);
 			 lsl_channel[w-1] =sinus_16bits(sincpt,freq*w);
 		 }
-
-
-
-
-
 
         //CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
 		for(i=0;i<NB_SAMPLE;i++)
