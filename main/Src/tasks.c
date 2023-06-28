@@ -8,9 +8,17 @@ static const char *TAG_TCP="TCP_SERVER";
 
 int time_sync_sock;
 
-lsl_info_t lsl_audio_info;
-lsl_channel_info_t lsl_audio_channel_1;
-lsl_channel_info_t lsl_audio_channel_2;
+lsl_info_t lsl_info;
+
+
+lsl_channel_info_t lsl_channel_1;
+lsl_channel_info_t lsl_channel_2;
+lsl_channel_info_t lsl_channel_3;
+lsl_channel_info_t lsl_channel_4;
+lsl_channel_info_t lsl_channel_5;
+lsl_channel_info_t lsl_channel_6;
+lsl_channel_info_t lsl_channel_7;
+
 char lsl_shortinfo_xml[_XML_FILE_SIZE];
 char lsl_fullinfo_xml[_XML_FILE_SIZE*2];
 
@@ -164,7 +172,7 @@ void udp_server_task(void *pvParameters){
 				if(decode_shortinfo_query(rx_buffer, len, query_str, &udp_port, query_id)){
                     ESP_LOGI(TAG_UDP, "shortinfo received");
                     //Build the reply messsage : query_id + \r\n + xml short_info
-					//create_xml_file(&lsl_audio_info,lsl_shortinfo_xml, XML_FILE_SIZE);
+					//create_xml_file(&lsl_info,lsl_shortinfo_xml, XML_FILE_SIZE);
 					strcpy(discovery_str,query_id); //query_id = 16520821047081189859
 					strcat(discovery_str,"\r\n");
 					strcat(discovery_str,lsl_shortinfo_xml);
@@ -213,19 +221,12 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 
 	 for(;;) {
 
-
 		 sincpt++;
-
 		 for(int w = 1; w < LSL_NB_CHANNEL+1 ;w++)
 		 {
 			 //SIN[w-1]= sinus_16bits(sincpt,freq*mult);
 			 lsl_channel[w-1] =sinus_16bits(sincpt,freq*w);
 		 }
-
-
-
-
-
 
         //CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
 		for(i=0;i<NB_SAMPLE;i++)
@@ -275,7 +276,7 @@ void handel_socket_task(void *data){
         else{
 			rx_buffer[len] = 0; //ensures that the received message can be processed as a string
 
-            if(decode_streamfeed_query(rx_buffer, &lsl_audio_info))
+            if(decode_streamfeed_query(rx_buffer, &lsl_info))
             {
 
 				strcpy(tx_buffer,"LSL/");
@@ -291,6 +292,8 @@ void handel_socket_task(void *data){
 				strcat(tx_buffer,LSL_VERSION);
 				strcat(tx_buffer,"\r\n\r\n");
 				//create 2 samples for tests. LabRecorder requiert 4 for the 1st sample and 2 for the 2nd sample as offset value.
+
+				/*
 				lsl_sample_t sample_test_4=test_sample(4,LSL_DATA_SIZE);
 				lsl_sample_t sample_test_2=test_sample(2,LSL_DATA_SIZE);
 
@@ -306,16 +309,16 @@ void handel_socket_task(void *data){
 				memcpy(&tx_buffer[index],&sample_test_2.timestamp,sizeof(sample_test_2.timestamp));
 				index+=sizeof(sample_test_2.timestamp);
 				memcpy(&tx_buffer[index],&sample_test_2.data,sizeof(sample_test_2.data));
-				index+=sizeof(sample_test_2.data);
+				index+=sizeof(sample_test_2.data);*/
 
 				ESP_LOGI(TAG_HANDEL_SOCKET, "On Stream Feed");
 
-				int err = send(sock,tx_buffer,index , 0);
+				//int err = send(sock,tx_buffer,index , 0);
 
-                if (err < 0) {
+               /* if (err < 0) {
 					ESP_LOGE(TAG_HANDEL_SOCKET, "Error occured during sending: errno %d", errno);
 					break;
-				}
+				}*/
 			    //Start the data stream
                 xTaskCreate(&stream_data_task,"data_stream",4096,(void*)&sock,23,&x_stream_data_handle);
                 stream_on=1;

@@ -14,9 +14,14 @@ float buffer[0] ;
 static const char *TAG="MAIN";
 
 /*------------ Config LSL_Info -----------*/
-extern lsl_info_t lsl_audio_info;
-extern lsl_channel_info_t lsl_audio_channel_1;
-extern lsl_channel_info_t lsl_audio_channel_2;
+extern lsl_info_t lsl_info;
+extern lsl_channel_info_t lsl_channel_1;
+extern lsl_channel_info_t lsl_channel_2;
+extern lsl_channel_info_t lsl_channel_3;
+extern lsl_channel_info_t lsl_channel_4;
+extern lsl_channel_info_t lsl_channel_5;
+extern lsl_channel_info_t lsl_channel_6;
+extern lsl_channel_info_t lsl_channel_7;
 
 extern char lsl_shortinfo_xml[_XML_FILE_SIZE];
 extern char lsl_fullinfo_xml[_XML_FILE_SIZE*2];
@@ -43,35 +48,30 @@ void app_main()
 
 	    wifi_init_sta();
 
-		lsl_info_constructor(&lsl_audio_info,
-							 &lsl_audio_channel_1,
-							 &lsl_audio_channel_2,
-							 LSL_NAME,
-							 LSL_TYPE,
-							 LSL_NB_CHANNEL,
-							 LSL_RATE,
-							 2,
-							 LSL_SOURCE,
-							 "1.10",
-							 get_ip(),
-							 LSL_DATA_PORT,
-							 LSL_SERVICE_PORT,
-							 "",
-							 LSL_DATA_PORT,
-							 LSL_SERVICE_PORT,
-							 LSL_UID,
-							 LSL_SESSION,
-							 LSL_HOSTNAME,
-							 LSL_CHANNEL_LABEL_1,
-							 LSL_CHANNEL_TYPE_1,
-							 LSL_CHANNEL_UNIT_1,
-							 LSL_CHANNEL_LABEL_2,
-							 LSL_CHANNEL_TYPE_2,
-							 LSL_CHANNEL_UNIT_2);
+		lsl_info_constructor(&lsl_info);
+
+		lsl_channel_info_constructor(&lsl_channel_1,LSL_CHANNEL_LABEL_1,LSL_CHANNEL_TYPE_1,LSL_CHANNEL_UNIT_1);
+		lsl_channel_info_constructor(&lsl_channel_2,LSL_CHANNEL_LABEL_2,LSL_CHANNEL_TYPE_2,LSL_CHANNEL_UNIT_2);
+		lsl_channel_info_constructor(&lsl_channel_3,LSL_CHANNEL_LABEL_3,LSL_CHANNEL_TYPE_3,LSL_CHANNEL_UNIT_3);
+		lsl_channel_info_constructor(&lsl_channel_4,LSL_CHANNEL_LABEL_4,LSL_CHANNEL_TYPE_4,LSL_CHANNEL_UNIT_4);
+		lsl_channel_info_constructor(&lsl_channel_5,LSL_CHANNEL_LABEL_5,LSL_CHANNEL_TYPE_5,LSL_CHANNEL_UNIT_5);
+		lsl_channel_info_constructor(&lsl_channel_6,LSL_CHANNEL_LABEL_6,LSL_CHANNEL_TYPE_6,LSL_CHANNEL_UNIT_6);
+		lsl_channel_info_constructor(&lsl_channel_7,LSL_CHANNEL_LABEL_7,LSL_CHANNEL_TYPE_7,LSL_CHANNEL_UNIT_7);
 
 
-	    create_xml_file(&lsl_audio_info,lsl_shortinfo_xml, _XML_FILE_SIZE);
-		create_xml_fullinfo_file(&lsl_audio_info,&lsl_audio_channel_1, &lsl_audio_channel_2, lsl_fullinfo_xml, _XML_FILE_SIZE*2);
+
+	    create_xml_file(&lsl_info,lsl_shortinfo_xml, _XML_FILE_SIZE);
+
+
+	    create_xml_fullinfo_file(&lsl_info,
+	    		&lsl_channel_1,
+				&lsl_channel_2,
+				&lsl_channel_3,
+				&lsl_channel_4,
+				&lsl_channel_5,
+				&lsl_channel_6,
+				&lsl_channel_7,
+				lsl_fullinfo_xml, _XML_FILE_SIZE*2);
 
 		/*------ Creation des taches UDP,TCP et TIME_SYNC ----------*/
 		xTaskCreatePinnedToCore(&udp_server_task, "udp_server", 4096, NULL, 5, NULL,0);	//Start UDP server  &x_udp_discovery

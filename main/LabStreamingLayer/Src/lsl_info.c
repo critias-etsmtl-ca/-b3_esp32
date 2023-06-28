@@ -1,37 +1,53 @@
 #include "../Inc/lsl_info.h"
 
 
+
+
 //Load the configuration of the outlet
-void lsl_info_constructor (lsl_info_t *lsl_info_s, lsl_channel_info_t *lsl_channel_info_1_s, lsl_channel_info_t *lsl_channel_info_2_s, char *name, char *type, int channel_count, double nominal_srate, unsigned int data_size_byte, char *source_id, char *version, char *v4address, int v4data_port, int v4service_port, char *v6address, int v6data_port, int v6service_port, char *uid, char *session_id, char *hostname, char *channel_1_label, char *channel_1_type, char *channel_1_unit, char *channel_2_label, char *channel_2_type, char *channel_2_unit){
+void lsl_info_constructor (lsl_info_t *lsl_info_s){
 	//info stream
-	strcpy(lsl_info_s->name,name);
-	strcpy(lsl_info_s->type,type);
-	lsl_info_s->channel_count = channel_count ;
-	lsl_info_s->nominal_srate = nominal_srate;
-	define_format_str(data_size_byte, lsl_info_s->channel_format_str);
-	strcpy(lsl_info_s->source_id,source_id);
-	strcpy(lsl_info_s->version, version);
-	strcpy(lsl_info_s->v4address,v4address);
-	lsl_info_s->v4data_port = v4data_port;
-	lsl_info_s->v4service_port = v4service_port;
-	strcpy(lsl_info_s->v6address,v6address);
-	lsl_info_s->v6data_port=v6data_port; //tcp_server() in main_wifi.c
-	lsl_info_s->v6service_port=v6service_port;
-	strcpy(lsl_info_s->uid,uid);
+	strcpy(lsl_info_s->name,LSL_NAME);
+	//strcat(lsl_info_s->name,ESP_NUM);
+
+	strcpy(lsl_info_s->type,LSL_TYPE);
+	//strcat(lsl_info_s->type,ESP_NUM);
+
+	lsl_info_s->channel_count = LSL_NB_CHANNEL;
+	lsl_info_s->nominal_srate = LSL_RATE;
+
+	define_format_str(LSL_DATA_SIZE, lsl_info_s->channel_format_str);
+
+	strcpy(lsl_info_s->source_id,LSL_SOURCE);
+	//strcat(lsl_info_s->source_id,ESP_NUM);
+
+	strcpy(lsl_info_s->version, LSL_VERSION);
+
+	strcpy(lsl_info_s->v4address,get_ip());
+	lsl_info_s->v4data_port = LSL_DATA_PORT;
+	lsl_info_s->v4service_port = LSL_SERVICE_PORT;
+
+	strcpy(lsl_info_s->v6address,get_ip());
+	lsl_info_s->v6data_port=LSL_DATA_PORT; //tcp_server() in main_wifi.c
+	lsl_info_s->v6service_port=LSL_SERVICE_PORT;
+
+	strcpy(lsl_info_s->uid,LSL_UID);
+	//strcat(lsl_info_s->uid,ESP_NUM);
+
 	lsl_info_s->created_at= esp_timer_get_time();
-	strcpy(lsl_info_s->session_id,session_id);
-	strcpy(lsl_info_s->hostname,hostname);
-	//channel 1
-	strcpy(lsl_channel_info_1_s->label,channel_1_label);
-	strcpy(lsl_channel_info_1_s->type,channel_1_type);
-	strcpy(lsl_channel_info_1_s->unit,channel_1_unit);
-	//channel 2
-	strcpy(lsl_channel_info_2_s->label,channel_2_label);
-	strcpy(lsl_channel_info_2_s->type,channel_2_type);
-	strcpy(lsl_channel_info_2_s->unit,channel_2_unit);
-	
+	strcpy(lsl_info_s->session_id,LSL_SESSION);
+
+	strcpy(lsl_info_s->hostname,LSL_HOSTNAME);
+	//strcat(lsl_info_s->hostname,ESP_NUM);
 }
 
+
+void lsl_channel_info_constructor ( lsl_channel_info_t *lsl_channel_info_s,char *channel_label,char *channel_type,char *channel_unit){
+	
+	strcpy(lsl_channel_info_s->label,channel_label);
+	strcpy(lsl_channel_info_s->type,channel_type);
+	strcpy(lsl_channel_info_s->unit,channel_unit);
+
+}
 //creat the xml file for the discovery step. It containts the informations about the outlet
 void create_xml_file (lsl_info_t *lsl_info_stream, char* xml_str, int size_str){
 	
@@ -106,7 +122,15 @@ void create_xml_file (lsl_info_t *lsl_info_stream, char* xml_str, int size_str){
 };
 
 //Create the xml file for the subscription step. It contains the informations about the outlet and the channels
-void create_xml_fullinfo_file (lsl_info_t *lsl_info_stream, lsl_channel_info_t *lsl_channel_1_info, lsl_channel_info_t *lsl_channel_2_info, char* xml_str, int size_str){
+void create_xml_fullinfo_file (lsl_info_t *lsl_info_stream,
+		lsl_channel_info_t *lsl_channel_1,
+		lsl_channel_info_t *lsl_channel_2,
+		lsl_channel_info_t *lsl_channel_3,
+		lsl_channel_info_t *lsl_channel_4,
+		lsl_channel_info_t *lsl_channel_5,
+		lsl_channel_info_t *lsl_channel_6,
+		lsl_channel_info_t *lsl_channel_7,
+		char* xml_str, int size_str){
 	
 	//Create the xml nodes
 	mxml_node_t *xml; 
@@ -159,23 +183,73 @@ void create_xml_fullinfo_file (lsl_info_t *lsl_info_stream, lsl_channel_info_t *
 	desc = mxmlNewElement(info,"desc");
 	manufacturer=mxmlNewElement(desc,"manufacturer");
 	channels=mxmlNewElement(desc,"channels");
-	
-	//create each channel for(i=0,i<LSL_NB_CHANNEL,i++)
-	channel=mxmlNewElement(channels,"channel");
-	label=mxmlNewElement(channel,"label");
-	unit=mxmlNewElement(channel,"unit");
-	sub_type=mxmlNewElement(channel,"type");
-	mxmlNewText(label,0,lsl_channel_1_info->label);
-	mxmlNewText(sub_type,0,lsl_channel_1_info->type);	
-	mxmlNewText(unit,0,lsl_channel_1_info->unit);
 
-	channel=mxmlNewElement(channels,"channel");
-	label=mxmlNewElement(channel,"label");
-	unit=mxmlNewElement(channel,"unit");
-	sub_type=mxmlNewElement(channel,"type");
-	mxmlNewText(label,0,lsl_channel_2_info->label);
-	mxmlNewText(sub_type,0,lsl_channel_2_info->type);	
-	mxmlNewText(unit,0,lsl_channel_2_info->unit);	
+	
+	/*************** Channel 1 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_1->label);
+	mxmlNewText(sub_type, 0, lsl_channel_1->type);
+	mxmlNewText(unit, 0, lsl_channel_1->unit);
+
+	/*************** Channel 2 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_2->label);
+	mxmlNewText(sub_type, 0, lsl_channel_2->type);
+	mxmlNewText(unit, 0, lsl_channel_2->unit);
+
+	/*************** Channel 3 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_3->label);
+	mxmlNewText(sub_type, 0, lsl_channel_3->type);
+	mxmlNewText(unit, 0, lsl_channel_3->unit);
+
+	/*************** Channel 4 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_4->label);
+	mxmlNewText(sub_type, 0, lsl_channel_4->type);
+	mxmlNewText(unit, 0, lsl_channel_4->unit);
+
+	/*************** Channel 5 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_5->label);
+	mxmlNewText(sub_type, 0, lsl_channel_5->type);
+	mxmlNewText(unit, 0, lsl_channel_5->unit);
+
+	/*************** Channel 6 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_6->label);
+	mxmlNewText(sub_type, 0, lsl_channel_6->type);
+	mxmlNewText(unit, 0, lsl_channel_6->unit);
+
+
+	/*************** Channel 7 ********************/
+	channel = mxmlNewElement(channels, "channel");
+	label = mxmlNewElement(channel, "label");
+	unit = mxmlNewElement(channel, "unit");
+	sub_type = mxmlNewElement(channel, "type");
+	mxmlNewText(label, 0, lsl_channel_7->label);
+	mxmlNewText(sub_type, 0, lsl_channel_7->type);
+	mxmlNewText(unit, 0, lsl_channel_7->unit);
+
+
 	
 	//create the information
 	mxmlNewText(name,0,lsl_info_stream->name);
