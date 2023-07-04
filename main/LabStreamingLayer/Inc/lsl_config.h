@@ -31,15 +31,15 @@ typedef struct {
 
 #define	ESP_NUM	"1"
 /*LSL info*/
-#define LSL_NAME "SINUS4"
-#define LSL_TYPE "audio4"
-#define	LSL_SOURCE "mic4"
+#define LSL_NAME "BRAMS BIO BOX"
+#define LSL_TYPE "audio"
+#define	LSL_SOURCE "mic"
 #define	LSL_SESSION "default"
-#define	LSL_HOSTNAME "ESP324"
-#define	LSL_UID "test4"
-#define LSL_RATE 44100
+#define	LSL_HOSTNAME "ESP32"
+#define	LSL_UID "test"
+#define LSL_RATE 48000
 #define LSL_DATA_SIZE 2
-#define LSL_NB_CHANNEL 32
+#define LSL_NB_CHANNEL 7
 //LSL streamfeed
 #define LSL_VERSION "110"
 #define LSL_BYTE_ORDER BYTE_ORDER //ESP32 use little endian
@@ -54,10 +54,9 @@ typedef struct {
 #define LSL_CHANNEL_TYPE_2 "audio"
 #define LSL_CHANNEL_UNIT_2 "mv"
 
-/* Ring buffer */
+/***** Ring buffer *******/
 #define RINGBUF_SIZE 1000
-
-/*-----------------------------------*/
+/*----------------------*/
 
 
 #endif //__CONFIG_H__

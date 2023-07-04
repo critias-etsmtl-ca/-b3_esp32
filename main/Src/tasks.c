@@ -5,8 +5,12 @@ static const char *TAG_UDP="UDP_SERVER";
 static const char *TAG_STREAM_DATA="STREAM_DATA";
 static const char *TAG_HANDEL_SOCKET="HANDEL_SOCKET";
 static const char *TAG_TCP="TCP_SERVER";
+static const char *TAG_RX="RX_TASK";
 
 int time_sync_sock;
+QueueHandle_t queue1;
+uint8_t* data_RX;
+
 
 lsl_info_t lsl_audio_info;
 lsl_channel_info_t lsl_audio_channel_1;
@@ -196,7 +200,7 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 
 
     int sock=*((int*)data);
-    int NB_SAMPLE = 1;
+    int NB_SAMPLE = 2;
 
 
     int sample = (2*LSL_NB_CHANNEL)+9;
@@ -204,7 +208,9 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 	double time_acq;
     char sample_buffer[nb_read];
 	int16_t lsl_channel[LSL_NB_CHANNEL];
+	uint16_t sensors_data[8];
 	char format = define_format(2);	// Format LSL sur 2 octects
+	uint16_t rx_queue[2*LSL_NB_CHANNEL];
 	unsigned long int sincpt = 0;
 	int freq = 100;
 	int j=0,i=0;
@@ -213,29 +219,38 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 	 for(;;) {
 
 
-		 sincpt++;
 
-		 for(int w = 1; w < LSL_NB_CHANNEL+1 ;w++)
-		 {
-			 //SIN[w-1]= sinus_16bits(sincpt,freq*mult);
-			 lsl_channel[w-1] =sinus_16bits(sincpt,freq*w);
-		 }
+
+
+		for (int j = 0; j < 2; j++) {
+			xQueueReceive(queue1, &(rx_queue), (TickType_t) 1);
+
+			if (j == 0) {
+				time_acq = esp_timer_get_time() / 1000000.0;
+			} else {
+				time_acq = time_acq + 0.005;
+			}
+
+			for (int w = 1; w < LSL_NB_CHANNEL + 1; w++) {
+				sensors_data[w - 1] = rx_queue[(w - 1) + (j * 7)];
+				//lsl_channel[w - 1] = sinus_16bits(sincpt, freq * w);  // SIGNAL GENERE POUR SIMULATION LSL
+				//sincpt++;
+			}
+
 
         //CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
-		for(i=0;i<NB_SAMPLE;i++)
-		{
 			time_acq = esp_timer_get_time()/1000000.0;
 
 			memcpy(&sample_buffer[j],&format,1);
 			memcpy(&sample_buffer[j+1],&time_acq,8);
 			for (int t=0;t<LSL_NB_CHANNEL;t++)
 			{
-				memcpy(&sample_buffer[j+9+(t*2)] ,&lsl_channel[t],2);
+				//memcpy(&sample_buffer[j+9+(t*2)] ,&lsl_channel[t],2);     // FOR LSL SIMULATION
+				memcpy(&sample_buffer[j+9+(t*2)] ,&sensors_data[t],2);
 			}
 			j+=sample;
 		}
 		send(sock,sample_buffer,nb_read,0);
-
 		j=0;
 	 }
     vTaskDelete(NULL);
@@ -342,6 +357,9 @@ void handel_socket_task(void *data){
             vTaskDelete(stream_data_task);
 			ESP_LOGE("handel_socket", "Shutting down stream task");
 
+			vTaskDelete(rx_task);
+			ESP_LOGE("handel_socket", "Shutting down i2s task");
+
 			stream_on = 0;
 		}
         close(sock);
@@ -423,6 +441,62 @@ void tcp_server_task(void *pvParam){
     }
     vTaskDelete(NULL);
 }
+
+
+void rx_task(void *arg)
+{
+    ESP_LOGI(TAG_RX,"Trying to receive UART");
+    esp_log_level_set(TAG_RX, ESP_LOG_INFO);
+    data_RX = (uint8_t*) malloc(RX_BUF_SIZE+1);
+
+    uint16_t tx_queue[14];
+    queue1 = xQueueCreate(14,sizeof(tx_queue));
+    // Ajouter read byte until 'temps long'
+    double time_acq2 = 0;
+
+    while (1) {
+        const int rxBytes = uart_read_bytes(UART_NUM_1, data_RX, RX_BUF_SIZE,(TickType_t )1);
+            //ESP_LOGI(RX_TASK_TAG, "Read bytes: '%s'", rx_queue);
+            //ESP_LOG_BUFFER_HEXDUMP(RX_TASK_TAG, data_RX, rx_queue, ESP_LOG_INFO);
+        //Check Timeout !!
+        if (rxBytes > 0) {
+
+            data_RX[rxBytes] = 0;
+
+        // Premiere acquisitions des données
+            tx_queue[0] = (data_RX[0]<<8)   | data_RX[1];
+            tx_queue[1] = (data_RX[2]<<8)   | data_RX[3];
+            tx_queue[2] = (data_RX[4]<<8)   | data_RX[5];
+            tx_queue[3] = (data_RX[6]<<8)   | data_RX[7];
+            tx_queue[4] = (data_RX[8]<<8)   | data_RX[9];
+            tx_queue[5] = (data_RX[10]<<8)  | data_RX[11];
+            tx_queue[6] = (data_RX[12]<<8)  | data_RX[13];
+        // Deuxieme acquisitions des données
+            tx_queue[7]  = (data_RX[14]<<8) | data_RX[15];
+            tx_queue[8]  = (data_RX[16]<<8) | data_RX[17];
+            tx_queue[9]  = (data_RX[18]<<8) | data_RX[19];
+            tx_queue[10] = (data_RX[20]<<8) | data_RX[21];
+            tx_queue[11] = (data_RX[22]<<8) | data_RX[23];
+            tx_queue[12] = (data_RX[24]<<8) | data_RX[25];
+            tx_queue[13] = (data_RX[26]<<8) | data_RX[27];
+
+           // ESP_LOGI(RX_TASK_TAG, "Lecture TOTO: '%d'|| '%d' = %d",d1,d2,tx_queue[0]);
+           xQueueSend(queue1, (void*)tx_queue , 0); // Envoies le buffer tx_queue() -> Dans la Queue()
+        }
+
+        else if (rxBytes == 0)
+        {
+           int nothing = 0;
+            //ESP_LOGI(RX_TASK_TAG, "Serial Timeout");
+        }
+        //Send an item
+        vTaskDelay(1);
+    }
+    free(data_RX);
+    vTaskDelete(NULL);
+}
+
+
 
 
 

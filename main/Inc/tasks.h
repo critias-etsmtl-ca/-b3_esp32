@@ -19,6 +19,11 @@
 
 #include "signal_generator.h"
 
+#include "driver/uart.h"
+
+
+
+#define RX_BUF_SIZE  2800
 
 #define _XML_FILE_SIZE 650
 
@@ -28,3 +33,5 @@ void udp_server_task(void *pvParameters);
 void stream_data_task(void * data);
 void handel_socket_task(void *data);
 void tcp_server_task(void *pvParam);
+void rx_task(void *arg);
+
