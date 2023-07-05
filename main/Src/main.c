@@ -16,6 +16,7 @@ static const char *TAG="MAIN";
 extern lsl_info_t lsl_audio_info;
 extern lsl_channel_info_t lsl_audio_channel_1;
 extern lsl_channel_info_t lsl_audio_channel_2;
+extern lsl_channel_info_t lsl_audio_channel_3;
 
 extern char lsl_shortinfo_xml[_XML_FILE_SIZE];
 extern char lsl_fullinfo_xml[_XML_FILE_SIZE*2];
@@ -55,34 +56,13 @@ void app_main()
 	    wifi_init_sta();
 
 		lsl_info_constructor(&lsl_audio_info,
-							 &lsl_audio_channel_1,
-							 &lsl_audio_channel_2,
-							 LSL_NAME,
-							 LSL_TYPE,
-							 LSL_NB_CHANNEL,
-							 LSL_RATE,
-							 2,
-							 LSL_SOURCE,
-							 "1.10",
-							 get_ip(),
-							 LSL_DATA_PORT,
-							 LSL_SERVICE_PORT,
-							 "",
-							 LSL_DATA_PORT,
-							 LSL_SERVICE_PORT,
-							 LSL_UID,
-							 LSL_SESSION,
-							 LSL_HOSTNAME,
-							 LSL_CHANNEL_LABEL_1,
-							 LSL_CHANNEL_TYPE_1,
-							 LSL_CHANNEL_UNIT_1,
-							 LSL_CHANNEL_LABEL_2,
-							 LSL_CHANNEL_TYPE_2,
-							 LSL_CHANNEL_UNIT_2);
+								&lsl_audio_channel_1,
+								&lsl_audio_channel_2,
+								&lsl_audio_channel_3);
 
 
 	    create_xml_file(&lsl_audio_info,lsl_shortinfo_xml, _XML_FILE_SIZE);
-		create_xml_fullinfo_file(&lsl_audio_info,&lsl_audio_channel_1, &lsl_audio_channel_2, lsl_fullinfo_xml, _XML_FILE_SIZE*2);
+		create_xml_fullinfo_file(&lsl_audio_info,&lsl_audio_channel_1, &lsl_audio_channel_2, &lsl_audio_channel_3, lsl_fullinfo_xml, _XML_FILE_SIZE*2);
 
 		/*************************** Creation des taches RX,UDP,TCP et TIME_SYNC *********************************************/
 		xTaskCreatePinnedToCore(&udp_server_task, "udp_server", 4096, NULL, 5, NULL,0);	//Start UDP server  &x_udp_discovery
