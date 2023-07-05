@@ -44,8 +44,23 @@ typedef struct{
 	
 }lsl_channel_info_t;
 
-void lsl_info_constructor (lsl_info_t *lsl_info_s, lsl_channel_info_t *lsl_channel_1_info, lsl_channel_info_t *lsl_channel_2_info, char *name, char *type, int channel_count, double nominal_srate, unsigned int data_size_byte, char *source_id, char *version, char *v4address, int v4data_port, int v4service_port, char *v6address, int v6data_port, int v6service_port, char *uid, char *session_id, char *hostname, char *channel_1_label, char *channel_1_type, char *channel_1_unit, char *channel_2_label, char *channel_2_type, char *channel_2_unit);
+void lsl_info_constructor (lsl_info_t *lsl_info_s,
+		lsl_channel_info_t *lsl_channel_info_1_s,
+		lsl_channel_info_t *lsl_channel_info_2_s,
+		lsl_channel_info_t *lsl_channel_info_3_s,
+		lsl_channel_info_t *lsl_channel_info_4_s,
+		lsl_channel_info_t *lsl_channel_info_5_s,
+		lsl_channel_info_t *lsl_channel_info_6_s,
+		lsl_channel_info_t *lsl_channel_info_7_s);
 void create_xml_file (lsl_info_t *lsl_info_stream, char* xml_str, int size_str);
-void create_xml_fullinfo_file (lsl_info_t *lsl_info_stream, lsl_channel_info_t *lsl_channel_1_info, lsl_channel_info_t *lsl_channel_2_info, char* xml_str, int size_str);
+void create_xml_fullinfo_file (lsl_info_t *lsl_info_stream,
+		lsl_channel_info_t *lsl_channel_1,
+		lsl_channel_info_t *lsl_channel_2,
+		lsl_channel_info_t *lsl_channel_3,
+		lsl_channel_info_t *lsl_channel_4,
+		lsl_channel_info_t *lsl_channel_5,
+		lsl_channel_info_t *lsl_channel_6,
+		lsl_channel_info_t *lsl_channel_7,
+		char* xml_str, int size_str);
 
 #endif
