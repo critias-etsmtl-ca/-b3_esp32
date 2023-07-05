@@ -2,7 +2,7 @@
 
 //static esp_adc_cal_characteristics_t adc1_chars;
 
-uint16_t toto3 = 0 ;
+uint16_t toto3 = 0;
 
 /*------- FreeRTOS event group to signal when we are connected -------*/
 float buffer[0] ;

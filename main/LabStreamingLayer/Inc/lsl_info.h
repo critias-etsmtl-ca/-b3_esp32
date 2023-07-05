@@ -9,6 +9,8 @@
 #include "lsl_config.h"
 #include "lsl_sample.h"
 
+#include "wifi_config.h"
+
 
 
 typedef struct{

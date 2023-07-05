@@ -4,23 +4,26 @@
 //Load the configuration of the outlet
 void lsl_info_constructor (lsl_info_t *lsl_info_s, lsl_channel_info_t *lsl_channel_info_1_s, lsl_channel_info_t *lsl_channel_info_2_s, char *name, char *type, int channel_count, double nominal_srate, unsigned int data_size_byte, char *source_id, char *version, char *v4address, int v4data_port, int v4service_port, char *v6address, int v6data_port, int v6service_port, char *uid, char *session_id, char *hostname, char *channel_1_label, char *channel_1_type, char *channel_1_unit, char *channel_2_label, char *channel_2_type, char *channel_2_unit){
 	//info stream
-	strcpy(lsl_info_s->name,name);
-	strcpy(lsl_info_s->type,type);
-	lsl_info_s->channel_count = channel_count ;
-	lsl_info_s->nominal_srate = nominal_srate;
+
+	strcpy(lsl_info_s->name,LSL_NAME);
+	strcat(lsl_info_s->name,DEVICE_ID);
+
+	strcpy(lsl_info_s->type,LSL_TYPE);
+	lsl_info_s->channel_count = LSL_NB_CHANNEL ;
+	lsl_info_s->nominal_srate = LSL_RATE;
 	define_format_str(data_size_byte, lsl_info_s->channel_format_str);
 	strcpy(lsl_info_s->source_id,source_id);
-	strcpy(lsl_info_s->version, version);
-	strcpy(lsl_info_s->v4address,v4address);
-	lsl_info_s->v4data_port = v4data_port;
-	lsl_info_s->v4service_port = v4service_port;
-	strcpy(lsl_info_s->v6address,v6address);
-	lsl_info_s->v6data_port=v6data_port; //tcp_server() in main_wifi.c
-	lsl_info_s->v6service_port=v6service_port;
+	strcpy(lsl_info_s->version, "1.10");
+	strcpy(lsl_info_s->v4address,get_ip());
+	lsl_info_s->v4data_port = LSL_DATA_PORT;
+	lsl_info_s->v4service_port = LSL_SERVICE_PORT;
+	strcpy(lsl_info_s->v6address,"");
+	lsl_info_s->v6data_port=LSL_DATA_PORT; //tcp_server() in main_wifi.c
+	lsl_info_s->v6service_port=LSL_SERVICE_PORT;
 	strcpy(lsl_info_s->uid,uid);
 	lsl_info_s->created_at= esp_timer_get_time();
-	strcpy(lsl_info_s->session_id,session_id);
-	strcpy(lsl_info_s->hostname,hostname);
+	strcpy(lsl_info_s->session_id,LSL_SESSION);
+	strcpy(lsl_info_s->hostname,LSL_HOSTNAME);
 	//channel 1
 	strcpy(lsl_channel_info_1_s->label,channel_1_label);
 	strcpy(lsl_channel_info_1_s->type,channel_1_type);

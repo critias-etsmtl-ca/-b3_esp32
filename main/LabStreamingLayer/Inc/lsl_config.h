@@ -29,9 +29,9 @@ typedef struct {
 
 #define LSL_DISCOVERY_PORT 16571 //UDP port for discovery 
 
-#define	ESP_NUM	"1"
+#define	DEVICE_ID " 1"
 /*LSL info*/
-#define LSL_NAME "BRAMS BIO BOX"
+#define LSL_NAME "B3"
 #define LSL_TYPE "audio"
 #define	LSL_SOURCE "mic"
 #define	LSL_SESSION "default"
@@ -51,8 +51,8 @@ typedef struct {
 #define LSL_CHANNEL_UNIT_1 "mv"
 
 #define LSL_CHANNEL_LABEL_2 "MIE"
-#define LSL_CHANNEL_TYPE_2 "audio"
-#define LSL_CHANNEL_UNIT_2 "mv"
+#define LSL_CHANNEL_TYPE_2 "aa"
+#define LSL_CHANNEL_UNIT_2 "aa"
 
 /***** Ring buffer *******/
 #define RINGBUF_SIZE 1000
