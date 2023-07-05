@@ -213,16 +213,16 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 	uint16_t rx_queue[2*LSL_NB_CHANNEL];
 	unsigned long int sincpt = 0;
 	int freq = 100;
-	int j=0,i=0;
-
+	int offset_b = 0;
 
 	 for(;;) {
 
 
+		 sincpt++;
 
 
+		for (int j = 0; j < NB_SAMPLE; j++) {
 
-		for (int j = 0; j < 2; j++) {
 			xQueueReceive(queue1, &(rx_queue), (TickType_t) 1);
 
 			if (j == 0) {
@@ -231,27 +231,26 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 				time_acq = time_acq + 0.005;
 			}
 
-			for (int w = 1; w < LSL_NB_CHANNEL + 1; w++) {
-				sensors_data[w - 1] = rx_queue[(w - 1) + (j * 7)];
-				//lsl_channel[w - 1] = sinus_16bits(sincpt, freq * w);  // SIGNAL GENERE POUR SIMULATION LSL
-				//sincpt++;
+			for (int w = 0; w < LSL_NB_CHANNEL; w++) {
+				sensors_data[w] = rx_queue[w + (j * 7)];
+				//lsl_channel[w] = sinus_16bits(sincpt, freq * w);  // SIGNAL GENERE POUR SIMULATION LSL
 			}
 
 
         //CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
 			time_acq = esp_timer_get_time()/1000000.0;
 
-			memcpy(&sample_buffer[j],&format,1);
-			memcpy(&sample_buffer[j+1],&time_acq,8);
+			memcpy(&sample_buffer[offset_b],&format,1);
+			memcpy(&sample_buffer[offset_b+1],&time_acq,8);
 			for (int t=0;t<LSL_NB_CHANNEL;t++)
 			{
-				//memcpy(&sample_buffer[j+9+(t*2)] ,&lsl_channel[t],2);     // FOR LSL SIMULATION
-				memcpy(&sample_buffer[j+9+(t*2)] ,&sensors_data[t],2);
+				//memcpy(&sample_buffer[offset_b+9+(t*2)] ,&lsl_channel[t],2);     // FOR LSL SIMULATION
+				memcpy(&sample_buffer[offset_b+9+(t*2)] ,&sensors_data[t],2);
 			}
-			j+=sample;
+			offset_b+=sample;
 		}
 		send(sock,sample_buffer,nb_read,0);
-		j=0;
+		offset_b = 0;
 	 }
     vTaskDelete(NULL);
 }
