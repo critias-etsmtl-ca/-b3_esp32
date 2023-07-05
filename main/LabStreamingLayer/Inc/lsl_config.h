@@ -39,7 +39,7 @@ typedef struct {
 #define	LSL_UID "test"
 #define LSL_RATE 48000
 #define LSL_DATA_SIZE 2
-#define LSL_NB_CHANNEL 3
+#define LSL_NB_CHANNEL 7
 //LSL streamfeed
 #define LSL_VERSION "110"
 #define LSL_BYTE_ORDER BYTE_ORDER //ESP32 use little endian
@@ -53,11 +53,6 @@ typedef struct {
 #define LSL_CHANNEL_LABEL_2 "MIE"
 #define LSL_CHANNEL_TYPE_2 "aa"
 #define LSL_CHANNEL_UNIT_2 "aa"
-
-#define LSL_CHANNEL_LABEL_3 "YOHO"
-#define LSL_CHANNEL_TYPE_3 "aa"
-#define LSL_CHANNEL_UNIT_3 "aa"
-
 
 /***** Ring buffer *******/
 #define RINGBUF_SIZE 1000

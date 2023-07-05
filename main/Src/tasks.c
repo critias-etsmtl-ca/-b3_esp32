@@ -15,12 +15,6 @@ uint8_t* data_RX;
 lsl_info_t lsl_audio_info;
 lsl_channel_info_t lsl_audio_channel_1;
 lsl_channel_info_t lsl_audio_channel_2;
-lsl_channel_info_t lsl_audio_channel_3;
-lsl_channel_info_t lsl_audio_channel_4;
-lsl_channel_info_t lsl_audio_channel_5;
-lsl_channel_info_t lsl_audio_channel_6;
-lsl_channel_info_t lsl_audio_channel_7;
-
 char lsl_shortinfo_xml[_XML_FILE_SIZE];
 char lsl_fullinfo_xml[_XML_FILE_SIZE*2];
 
