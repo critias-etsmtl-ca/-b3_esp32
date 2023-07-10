@@ -28,8 +28,10 @@ void lsl_info_constructor (lsl_info_t *lsl_info_s,
 	lsl_info_s->v6data_port=LSL_DATA_PORT; //tcp_server() in main_wifi.c
 	lsl_info_s->v6service_port=LSL_SERVICE_PORT;
 	strcpy(lsl_info_s->uid,LSL_UID);
+//	strcat(lsl_info_s->uid,DEVICE_ID);
 	lsl_info_s->created_at= esp_timer_get_time();
 	strcpy(lsl_info_s->session_id,LSL_SESSION);
+
 	strcpy(lsl_info_s->hostname,LSL_HOSTNAME);
 	//channel 1
 	strcpy(lsl_channel_info_1_s->label,LSL_CHANNEL_LABEL_1);
