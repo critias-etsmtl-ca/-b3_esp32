@@ -1,5 +1,4 @@
 #include "main.h"
-
 //static esp_adc_cal_characteristics_t adc1_chars;
 
 uint16_t toto3 = 0;
@@ -59,6 +58,10 @@ void app_main()
 
 	    wifi_init_sta();
 
+	    start_webserver();
+
+
+
 		lsl_info_constructor(&lsl_audio_info,
   	    		&lsl_audio_channel_1,
   				&lsl_audio_channel_2,
@@ -79,6 +82,7 @@ void app_main()
 	  				&lsl_audio_channel_6,
 	  				&lsl_audio_channel_7,
 	  				lsl_fullinfo_xml, _XML_FILE_SIZE*2);
+
 
 		/*************************** Creation des taches RX,UDP,TCP et TIME_SYNC *********************************************/
 		xTaskCreatePinnedToCore(&udp_server_task, "udp_server", 4096, NULL, 5, NULL,0);	//Start UDP server  &x_udp_discovery

@@ -22,6 +22,12 @@ typedef struct {
 
 /*-----------  Config LSL  ----------*/
 
+/* UNCOMMENT ONE THEM */
+#define LSL_FOR_SIMULATION
+//#define LSL_FOR_B3
+
+
+
 /*LSL Connectivity*/
 #define LSL_DATA_PORT 16572 //TCP port for sample transmission
 #define LSL_SERVICE_PORT 16573 //UDP port for time synchronization
@@ -29,15 +35,15 @@ typedef struct {
 
 #define LSL_DISCOVERY_PORT 16571 //UDP port for discovery 
 
-#define	DEVICE_ID "2"
+#define	DEVICE_ID "5"
 /*LSL info*/
 #define LSL_NAME "B3 S"
 #define LSL_TYPE "audio"
 #define	LSL_SOURCE "mic"
-#define	LSL_SESSION "default 2"
+#define	LSL_SESSION "default"
 #define	LSL_HOSTNAME "ESP32"
-#define	LSL_UID "test 2"
-#define LSL_RATE 44100
+#define	LSL_UID "test"
+#define LSL_RATE 48000
 #define LSL_DATA_SIZE 2
 #define LSL_NB_CHANNEL 7
 //LSL streamfeed

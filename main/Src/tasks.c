@@ -7,6 +7,11 @@ static const char *TAG_HANDEL_SOCKET="HANDEL_SOCKET";
 static const char *TAG_TCP="TCP_SERVER";
 static const char *TAG_RX="RX_TASK";
 
+
+extern int pull_flag;
+
+
+
 int time_sync_sock;
 QueueHandle_t queue1;
 uint8_t* data_RX;
@@ -189,7 +194,6 @@ void udp_server_task(void *pvParameters){
 
 					}
 				}
-
 		}
 
     }
@@ -206,6 +210,8 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 	ESP_LOGI(TAG_STREAM_DATA,"STREAM DATA TASK BEGIN");
 
 
+
+
     int sock=*((int*)data);
     int NB_SAMPLE = 2;
 
@@ -214,9 +220,9 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
     const size_t nb_read = sample* NB_SAMPLE ;
 	double time_acq;
     char sample_buffer[nb_read];
-	int16_t lsl_channel[LSL_NB_CHANNEL];
-	uint16_t sensors_data[8];
-	char format = define_format(2);	// Format LSL sur 2 octects
+	int16_t lsl_sinus_simulation[LSL_NB_CHANNEL];
+	uint16_t sensors_data[LSL_NB_CHANNEL];
+	char format = define_format(LSL_DATA_SIZE);	// Format LSL sur 2 octects
 	uint16_t rx_queue[2*LSL_NB_CHANNEL];
 	unsigned long int sincpt = 0;
 	int freq = 100;
@@ -238,25 +244,40 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 				time_acq = time_acq + 0.005;
 			}
 
+
 			for (int w = 0; w < LSL_NB_CHANNEL; w++) {
-				sensors_data[w] = rx_queue[w + (j * 7)];
-				//lsl_channel[w] = sinus_16bits(sincpt, freq * w);  // SIGNAL GENERE POUR SIMULATION LSL
+
+				#ifdef LSL_FOR_SIMULATION
+					lsl_sinus_simulation[w] = sinus_16bits(sincpt, freq * w) /200;  // SIGNAL GENERE POUR SIMULATION LSL
+				#endif
+
+				#ifdef LSL_FOR_B3
+					sensors_data[w] = rx_queue[w + (j * 7)];
+				#endif
 			}
 
 
-        //CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
-			time_acq = esp_timer_get_time()/1000000.0;
+           // CONSTRUCTION DU BUFFER DE DONNEE LSL A ENVOYER
 
 			memcpy(&sample_buffer[offset_b],&format,1);
 			memcpy(&sample_buffer[offset_b+1],&time_acq,8);
-			for (int t=0;t<LSL_NB_CHANNEL;t++)
-			{
-				//memcpy(&sample_buffer[offset_b+9+(t*2)] ,&lsl_channel[t],2);     // FOR LSL SIMULATION
-				memcpy(&sample_buffer[offset_b+9+(t*2)] ,&sensors_data[t],2);
+
+			for (int t=0;t<LSL_NB_CHANNEL;t++){
+				#ifdef LSL_FOR_SIMULATION
+					memcpy(&sample_buffer[offset_b+9+(t*2)] ,&lsl_sinus_simulation[t],2);
+				#endif
+
+				#ifdef LSL_FOR_B3
+					memcpy(&sample_buffer[offset_b+9+(t*2)] ,&sensors_data[t],2);
+				#endif
 			}
+
+
 			offset_b+=sample;
 		}
-		send(sock,sample_buffer,nb_read,0);
+		 if (pull_flag) { send(sock,sample_buffer,nb_read,0); };
+
+
 		offset_b = 0;
 	 }
     vTaskDelete(NULL);
@@ -298,6 +319,7 @@ void handel_socket_task(void *data){
 				strcat(tx_buffer, " 200 OK\r\n"); // 200 for ok. Don't forget the space before 200
 				strcat(tx_buffer,"UID: "); //Don't forget the space after the :
 				strcat(tx_buffer,LSL_UID);
+				strcat(tx_buffer,DEVICE_ID);
 				strcat(tx_buffer,"\r\nByte-Order: ");
 				strcat(tx_buffer,"1234");
 				strcat(tx_buffer,"\r\nSuppress-Subnormals: ");
@@ -327,10 +349,7 @@ void handel_socket_task(void *data){
 
 				int err = send(sock,tx_buffer,index , 0);
 
-                if (err < 0) {
-					ESP_LOGE(TAG_HANDEL_SOCKET, "Error occured during sending: errno %d", errno);
-					break;
-				}
+
 			    //Start the data stream
                 xTaskCreate(&stream_data_task,"data_stream",4096,(void*)&sock,23,&x_stream_data_handle);
                 stream_on=1;

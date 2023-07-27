@@ -1,7 +1,7 @@
 #include "wifi_config.h"
 
 static int s_retry_num = 0;
-char *ip;
+char *ip4;
 char *ip6;
 
 static const char *TAG="WIFI_CONFIG";
@@ -33,7 +33,7 @@ static void event_handler(void* arg, esp_event_base_t event_base,int32_t event_i
     {
         ip_event_got_ip_t* event = (ip_event_got_ip_t*) event_data;
         ESP_LOGI(TAG, "got ip:" IPSTR, IP2STR(&event->ip_info.ip));
-        ip = IPSTR;
+        ip4 = IPSTR;
         s_retry_num = 0;
         xEventGroupSetBits(s_wifi_event_group, _WIFI_CONNECTED_BIT);
     }
@@ -117,5 +117,5 @@ void wifi_init_sta(void)
 
 char* get_ip(void)
 {
-	return ip;
+	return ip4;
 }
