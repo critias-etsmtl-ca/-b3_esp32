@@ -1,7 +1,20 @@
 #include "../Inc/lsl_info.h"
 
 extern char* ip4;
-//Load the configuration of the outlet
+
+/**
+ * @brief Constructeur pour initialiser la structure lsl_info_t et les structures lsl_channel_info_t.
+ *
+ * La fonction `lsl_info_constructor()` initialise une structure lsl_info_t et sept structures lsl_channel_info_t avec des valeurs prédéfinies.
+ * Les informations telles que le nom du flux, le type, le nombre de canaux, le taux nominal d'échantillonnage, etc., sont définies en utilisant des macros définies ailleurs dans le code.
+ * Cette fonction utilise également la fonction `define_format_str()` pour déterminer le format des données en fonction de la taille des échantillons.
+ * Les canaux 1 à 7 sont initialisés avec des informations spécifiques pour chaque canal, telles que les étiquettes, les types et les unités des données.
+ * Enfin, la fonction remplit le reste des informations relatives à la source et à l'adresse IP pour le flux.
+ *
+ * @param lsl_info_s Un pointeur vers la structure lsl_info_t pour stocker les informations sur le flux.
+ * @param lsl_channel_X Un pointeur vers la structure lsl_channel_info_t correspondant au canal X (X allant de 1 à 7) pour stocker les informations sur le canal X.
+ *
+ */
 void lsl_info_constructor (lsl_info_t *lsl_info_s,
 		lsl_channel_info_t *lsl_channel_info_1_s,
 		lsl_channel_info_t *lsl_channel_info_2_s,
@@ -76,7 +89,18 @@ void lsl_info_constructor (lsl_info_t *lsl_info_s,
 
 }
 
-//creat the xml file for the discovery step. It containts the informations about the outlet
+
+/**
+ * @brief Crée un fichier XML en utilisant les informations fournies dans la structure lsl_info_t.
+ *
+ * La fonction `create_xml_file` génère un fichier XML sous forme de chaîne de caractères en utilisant les informations fournies dans la structure `lsl_info_t` (lsl_info_stream). Elle utilise la bibliothèque mxml pour générer le fichier XML.
+ * Les informations du flux telles que le nom, le type, le nombre de canaux, le taux d'échantillonnage nominal, etc., sont ajoutées en tant qu'éléments dans le fichier XML.
+ * Le contenu du fichier XML est stocké dans la chaîne `xml_str`, qui doit être suffisamment grande pour contenir le fichier complet. La taille de la chaîne `xml_str` est spécifiée par `size_str`.
+ *
+ * @param lsl_info_stream Un pointeur vers la structure lsl_info_t contenant les informations du flux.
+ * @param xml_str Un pointeur vers la chaîne de caractères où le fichier XML généré sera stocké.
+ * @param size_str La taille de la chaîne `xml_str`.
+ */
 void create_xml_file (lsl_info_t *lsl_info_stream, char* xml_str, int size_str){
 	
 	//Create the xml nodes
@@ -149,7 +173,20 @@ void create_xml_file (lsl_info_t *lsl_info_stream, char* xml_str, int size_str){
 	mxmlDelete(xml);
 };
 
-//Create the xml file for the subscription step. It contains the informations about the outlet and the channels
+
+/**
+ * @brief Crée un fichier XML complet en utilisant les informations fournies dans les structures lsl_info_t et lsl_channel_info_t.
+ *
+ * La fonction `create_xml_fullinfo_file` génère un fichier XML complet sous forme de chaîne de caractères en utilisant les informations fournies dans la structure `lsl_info_t` (lsl_info_stream) ainsi que les sept structures `lsl_channel_info_t` correspondant aux canaux.
+ * Elle utilise la bibliothèque mxml pour générer le fichier XML.
+ * Les informations du flux et les informations de chaque canal (étiquettes, unités, types) sont ajoutées en tant qu'éléments dans le fichier XML.
+ * Le contenu du fichier XML est stocké dans la chaîne `xml_str`, qui doit être suffisamment grande pour contenir le fichier complet. La taille de la chaîne `xml_str` est spécifiée par `size_str`.
+ *
+ * @param lsl_info_stream Un pointeur vers la structure lsl_info_t contenant les informations du flux.
+ * @param lsl_channel_X Un pointeur vers la structure lsl_channel_info_t correspondant au canal X (X allant de 1 à 7).
+ * @param xml_str Un pointeur vers la chaîne de caractères où le fichier XML généré sera stocké.
+ * @param size_str La taille de la chaîne `xml_str`.
+ */
 void create_xml_fullinfo_file (lsl_info_t *lsl_info_stream,
 		lsl_channel_info_t *lsl_channel_1,
 		lsl_channel_info_t *lsl_channel_2,

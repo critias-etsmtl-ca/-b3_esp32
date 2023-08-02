@@ -4,6 +4,13 @@
 
 static const char *TAG="Discovery_WIFI_CochlEEG";
 
+/**
+ * @brief Convertit une chaîne de caractères en un entier non signé de 16 bits (uint16_t).
+ *
+ * La fonction `convert_str_to_short()` prend en entrée une chaîne de caractères `val` qui représente un nombre en format de texte.
+ * Elle convertit cette chaîne de caractères en un entier non signé de 16 bits (uint16_t) en utilisant la fonction `pow` pour la puissance de 10.
+ * Elle retourne le résultat de la conversion.
+ */
 uint16_t convert_str_to_short(char *val){
 	int len;
 	int i;
@@ -19,6 +26,19 @@ uint16_t convert_str_to_short(char *val){
 	return result;
 }
 
+
+/**
+ * @brief Décode une requête "shortinfo" reçue sur le serveur TCP.
+ *
+ * La fonction `decode_shortinfo_query()` prend en entrée un tampon de réception `rx_buffer`, sa longueur `len`,
+ * un pointeur vers une chaîne de caractères `p_query_str`, un pointeur vers un entier non signé de 16 bits `p_udp_port`,
+ * et un pointeur vers une chaîne de caractères `p_query_id`.
+ * Elle décode la requête reçue dans le tampon `rx_buffer` pour extraire les informations pertinentes, notamment :
+ * - Le `query_str`, qui est une chaîne de caractères vide dans cette fonction.
+ * - Le `udp_port`, qui est un entier non signé de 16 bits obtenu en convertissant la chaîne de caractères `p_udp_port_str` reçue.
+ * - Le `query_id`, qui est une chaîne de caractères obtenu à partir de `p_query_id_temp`.
+ * La fonction retourne `true` si la requête est bien une requête "shortinfo", sinon elle retourne `false`.
+ */
 bool decode_shortinfo_query(char* rx_buffer, int len,char* p_query_str, uint16_t *p_udp_port,char *p_query_id){ //maybe the query_str need to be check by our outlet, for the moment i am not sure
 	char rx_copy[128];
 	stpcpy(rx_copy,rx_buffer);
@@ -53,6 +73,16 @@ bool decode_shortinfo_query(char* rx_buffer, int len,char* p_query_str, uint16_t
 	return true;
 }
 
+
+/**
+ * @brief Décode une requête "streamfeed" reçue sur le serveur TCP.
+ *
+ * La fonction `decode_streamfeed_query()` prend en entrée un tampon de réception `rx_buffer` et un pointeur vers une structure `lsl_info_t` `p_lsl_info`.
+ * Elle décode la requête reçue dans le tampon `rx_buffer` pour extraire les informations pertinentes, notamment :
+ * - Le `version`, qui est une chaîne de caractères "110" dans cette fonction.
+ * - Le `uid`, qui est un identifiant unique de l'inlet.
+ * La fonction retourne `true` si la requête est bien une requête "streamfeed" valide pour l'inlet spécifié, sinon elle retourne `false`.
+ */
 bool decode_streamfeed_query(char *rx_buffer, lsl_info_t *p_lsl_info){ //see tcp_server.h
 	
 	char rx_copy[400]; //maximal size of tcp rx_buffer;
@@ -86,6 +116,13 @@ bool decode_streamfeed_query(char *rx_buffer, lsl_info_t *p_lsl_info){ //see tcp
 	
 }
 
+/**
+ * @brief Décode une requête "fullinfo" reçue sur le serveur TCP.
+ *
+ * La fonction `decode_fullinfo_query()` prend en entrée un tampon de réception `rx_buffer`.
+ * Elle décode la requête reçue dans le tampon `rx_buffer` pour vérifier si c'est bien une requête "fullinfo".
+ * La fonction retourne `true` si la requête est bien une requête "fullinfo", sinon elle retourne `false`.
+ */
 bool decode_fullinfo_query(char *rx_buffer){
 	
 	char rx_copy[400]; //maximal size of tcp rx_buffer;
@@ -103,8 +140,14 @@ bool decode_fullinfo_query(char *rx_buffer){
 	return true;
 }
 
-
-//Creat a test sample for the subcription step. 
+/**
+ * @brief Crée un échantillon de test pour l'étape d'abonnement (subscription).
+ *
+ * La fonction `test_sample()` prend en entrée un décalage `offset` et une taille de données en bytes `data_size_byte`.
+ * Elle génère un échantillon de test (`lsl_sample_t`) en utilisant le format défini par la fonction `define_format(data_size_byte)`.
+ * L'échantillon de test contient des données spécifiques en fonction du format choisi.
+ * La fonction retourne l'échantillon de test généré.
+ */
 lsl_sample_t test_sample(int offset,  unsigned int data_size_byte){ //for connection, see sample.h
 	
 	lsl_sample_t sample_test;

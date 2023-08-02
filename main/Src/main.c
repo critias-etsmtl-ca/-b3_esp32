@@ -26,6 +26,25 @@ extern char lsl_fullinfo_xml[_XML_FILE_SIZE*2];
 
 void uart_init(void);
 
+/**
+ * @brief Initialisation de l'interface UART.
+ *
+ * Cette fonction configure les paramètres de communication de l'interface UART (UART_NUM_1) avec les valeurs suivantes :
+ * - Baud rate : 115200
+ * - Data bits : 8 bits
+ * - Parity : Désactivé
+ * - Stop bits : 1 bit
+ * - Contrôle de flux matériel : Désactivé
+ * - Source d'horloge : Horloge externe (XTAL)
+ *
+ * Elle installe ensuite le pilote UART avec une taille de tampon de réception de `RX_BUF_SIZE * 2` et sans gestion de l'inversion de contrôle.
+ *
+ * Enfin, elle configure les broches pour l'interface UART (UART_NUM_1) avec les numéros suivants :
+ * - Broche TX : GPIO 17
+ * - Broche RX : GPIO 18
+ * - Broche RTS : GPIO 20
+ * - Broche CTS : GPIO 21
+ */
 void uart_init(void){
     const uart_config_t uart_config = {
         .baud_rate = 115200,
@@ -42,7 +61,17 @@ void uart_init(void){
     ESP_ERROR_CHECK(uart_set_pin(UART_NUM_1, 17 , 18, 20, 21));
 }
 
-/* -------------------------------------------------------------------------------*/
+
+/**
+ * @brief Fonction principale (main) du programme.
+ *
+ * Cette fonction est appelée au démarrage du microcontrôleur ESP32. Elle initialise l'interface UART, l'interface WiFi et la mémoire non volatile (NVS).
+ * Ensuite, elle crée plusieurs tâches pour gérer les communications UDP, TCP, la synchronisation de l'heure et la réception des données UART.
+ * Elle démarre également un serveur web si la macro `ACTIVATE_PULL_REQUEST` est définie.
+ * Enfin, elle construit les fichiers XML pour les informations LSL et démarre les tâches correspondantes.
+ *
+ * Remarque : Cette fonction ne se termine jamais, car elle contient des tâches qui s'exécutent en arrière-plan.
+ */
 void app_main()
 {
 	 	uart_init();
@@ -95,7 +124,6 @@ void app_main()
 		/*************************** Creation des taches RX,UDP,TCP et TIME_SYNC *********************************************/
 
 		vTaskDelete(NULL);
-
 
 }
 

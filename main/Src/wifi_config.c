@@ -10,7 +10,20 @@ static const char *TAG="WIFI_CONFIG";
 
 EventGroupHandle_t s_wifi_event_group;
 
-
+/**
+ * @brief Gestionnaire d'événements Wi-Fi et IP.
+ *
+ * La fonction `event_handler` est appelée lorsque des événements Wi-Fi et IP se produisent.
+ * Elle gère les événements suivants :
+ * - Lorsque la connexion Wi-Fi est établie (WIFI_EVENT_STA_START), elle tente de se connecter à l'AP en appelant `esp_wifi_connect()`.
+ * - Lorsque la connexion Wi-Fi est interrompue (WIFI_EVENT_STA_DISCONNECTED), elle tente de se reconnecter à l'AP jusqu'à `_ESP_MAXIMUM_RETRY` fois.
+ * - Lorsque l'adresse IP est attribuée (IP_EVENT_STA_GOT_IP), elle récupère l'adresse IP attribuée et met à jour la variable globale `ip`.
+ *
+ * @param arg Non utilisé dans cette implémentation.
+ * @param event_base Base de l'événement (WIFI_EVENT ou IP_EVENT).
+ * @param event_id Identifiant de l'événement.
+ * @param event_data Données de l'événement (en fonction de l'ID de l'événement).
+ */
 static void event_handler(void* arg, esp_event_base_t event_base,int32_t event_id, void* event_data)
 {
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START)
@@ -45,7 +58,16 @@ static void event_handler(void* arg, esp_event_base_t event_base,int32_t event_i
     }
 }
 
-
+/**
+ * @brief Initialisation du mode Station (STA) Wi-Fi.
+ *
+ * La fonction `wifi_init_sta` initialise le mode Station (STA) Wi-Fi.
+ * Elle crée un groupe d'événements `s_wifi_event_group` pour suivre l'état de la connexion Wi-Fi.
+ * Elle configure l'interface réseau Wi-Fi en mode STA et initialise la configuration Wi-Fi avec le SSID et le mot de passe fournis.
+ * Elle enregistre les gestionnaires d'événements `event_handler` pour gérer les événements Wi-Fi et IP.
+ * Elle démarre le module Wi-Fi en mode STA et attend jusqu'à ce que la connexion soit établie (WIFI_CONNECTED_BIT) ou qu'elle échoue (WIFI_FAIL_BIT).
+ * Enfin, elle supprime les gestionnaires d'événements enregistrés et supprime le groupe d'événements.
+ */
 void wifi_init_sta(void)
 {
     s_wifi_event_group = xEventGroupCreate();
@@ -121,6 +143,14 @@ void wifi_init_sta(void)
     vEventGroupDelete(s_wifi_event_group);
 }
 
+/**
+ * @brief Récupérer l'adresse IP attribuée.
+ *
+ * La fonction `get_ip` retourne l'adresse IP sous forme de chaîne de caractères.
+ * Elle renvoie la valeur de la variable globale `ip`, qui est mise à jour dans la fonction `event_handler` lorsque l'adresse IP est attribuée.
+ *
+ * @return Adresse IP sous forme de chaîne de caractères.
+ */
 char* get_ip(void)
 {
 	return ip;

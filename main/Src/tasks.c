@@ -30,6 +30,16 @@ lsl_channel_info_t lsl_audio_channel_7;
 char lsl_shortinfo_xml[_XML_FILE_SIZE];
 char lsl_fullinfo_xml[_XML_FILE_SIZE*2];
 
+
+/**
+ * @brief Tâche pour la synchronisation du temps.
+ *
+ * La fonction `time_sync_task` est une tâche qui gère la synchronisation du temps en répondant aux requêtes de synchronisation
+ * reçues sur le port de service LSL (`LSL_SERVICE_PORT`). Elle utilise un socket UDP pour recevoir les requêtes et répondre avec
+ * un message contenant les horodatages nécessaires pour la synchronisation.
+ *
+ * @param pvParam Paramètres de la tâche (non utilisés ici).
+ */
 void time_sync_task(void *pvParam){
 
 	char rx_buffer[128];
@@ -91,6 +101,15 @@ void time_sync_task(void *pvParam){
     vTaskDelete(NULL);
 
 }
+
+/**
+ * @brief Tâche pour le serveur UDP.
+ *
+ * La fonction `udp_server_task` est une tâche qui gère les requêtes UDP pour le serveur de découverte LSL (LabStreamingLayer).
+ * Elle reçoit les requêtes sur le port de découverte spécifié (`LSL_DISCOVERY_PORT`) et répond avec les informations de court info LSL.
+ *
+ * @param pvParameters Paramètres de la tâche (non utilisés ici).
+ */
 void udp_server_task(void *pvParameters){
 
     char rx_buffer[128]; //receive message
@@ -203,8 +222,17 @@ void udp_server_task(void *pvParameters){
 
 }
 
-
-void stream_data_task(void * data){ //task creat and delete by the socket connection
+/**
+ * @brief Tâche pour le flux de données.
+ *
+ * La fonction `stream_data_task` est une tâche qui gère le flux de données à envoyer sur le socket spécifié. Elle reçoit des échantillons à
+ * partir de la queue `queue1`, construit le tampon de données LSL et l'envoie sur le socket. Le flux de données est envoyé sous forme de blocs
+ * de taille `nb_read`, avec chaque bloc contenant `NB_SAMPLE` échantillons. Les échantillons sont soit générés à partir d'une simulation de
+ * sinus (`lsl_sinus_simulation`), soit reçus à partir de `rx_queue` si la macro `LSL_FOR_B3` est définie.
+ *
+ * @param data Pointeur vers le socket associé à cette tâche.
+ */
+void stream_data_task(void * data){
 
 
 	ESP_LOGI(TAG_STREAM_DATA,"STREAM DATA TASK BEGIN");
@@ -288,7 +316,15 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 }
 
 
-
+/**
+ * @brief Tâche pour gérer les connexions de socket et envoyer les données de streaming.
+ *
+ * La fonction `handel_socket_task` est une tâche qui gère les connexions de socket et envoie les données de streaming en réponse aux requêtes
+ * reçues. Elle reçoit les requêtes sur un socket donné, puis utilise les fonctions `decode_streamfeed_query` et `decode_fullinfo_query` pour
+ * analyser les requêtes. Selon le type de requête, elle envoie les données appropriées en réponse.
+ *
+ * @param data Pointeur vers le socket associé à cette tâche.
+ */
 void handel_socket_task(void *data){
 
 	int sock=*((int*)data);
@@ -398,12 +434,12 @@ void handel_socket_task(void *data){
 
 
 /**
- * @brief Fonction principale pour le serveur TCP.
- * Cette fonction crée un socket pour écouter les connexions entrantes, puis accepte les connexions
- * et crée une tâche de gestion pour chaque connexion acceptée.
+ * @brief Tâche pour le serveur TCP.
  *
- * @param[in] pvParam Pointeur vers les paramètres de la tâche. Non utilisé dans cette fonction.
- * @return Aucune valeur de retour.
+ * La fonction `tcp_server_task` est une tâche qui gère les connexions TCP pour le serveur de données LSL (LabStreamingLayer).
+ * Elle accepte les connexions TCP sur le port spécifié (`LSL_DATA_PORT`) et crée une nouvelle tâche pour gérer chaque connexion entrante.
+ *
+ * @param pvParam Paramètres de la tâche (non utilisés ici).
  */
 void tcp_server_task(void *pvParam){
 
@@ -471,7 +507,16 @@ void tcp_server_task(void *pvParam){
     vTaskDelete(NULL);
 }
 
-
+/**
+ * @brief Tâche pour la réception de données UART.
+ *
+ * La fonction `rx_task` est une tâche qui gère la réception de données UART à partir de l'UART numéro 1. Elle lit les données reçues
+ * dans le tampon `data_RX`, puis les divise en 14 échantillons `tx_queue` de 2 octets chacun. Ces échantillons sont ensuite envoyés dans
+ * la queue `queue1` pour être traités par la tâche `stream_data_task`. La fonction continue de lire en boucle les données UART tant que
+ * des données sont disponibles ou qu'un délai de 1 milliseconde est respecté entre les lectures.
+ *
+ * @param arg Pointeur vers les arguments de la tâche (non utilisé dans cette implémentation).
+ */
 void rx_task(void *arg)
 {
     ESP_LOGI(TAG_RX,"Trying to receive UART");
