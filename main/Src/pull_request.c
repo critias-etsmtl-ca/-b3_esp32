@@ -8,13 +8,13 @@ esp_err_t pull_request_handler(httpd_req_t *req)
     // Vérifier la méthode de la requête (POST, GET, etc.) si nécessaire
     if (req->method == HTTP_POST)
     {
-        httpd_resp_send(req, "Pull spécifique reçue et traitée.", HTTPD_RESP_USE_STRLEN);
+        httpd_resp_send(req, "Pull stream", HTTPD_RESP_USE_STRLEN);
         pull_flag = 1;
         return ESP_OK;
     }
 
     // Si la méthode de la requête n'est pas POST, renvoyer une erreur
-    httpd_resp_send_err(req, HTTPD_405_METHOD_NOT_ALLOWED, "Méthode non autorisée");
+    httpd_resp_send_err(req, HTTPD_405_METHOD_NOT_ALLOWED, "Methode non autorisee");
     return ESP_FAIL;
 }
 
@@ -23,13 +23,13 @@ esp_err_t stop_request_handler(httpd_req_t *req)
     // Vérifier la méthode de la requête (POST, GET, etc.) si nécessaire
     if (req->method == HTTP_POST)
     {
-        httpd_resp_send(req, "Pull spécifique reçue et traitée.", HTTPD_RESP_USE_STRLEN);
+        httpd_resp_send(req, "Stop stream", HTTPD_RESP_USE_STRLEN);
         pull_flag = 0;
         return ESP_OK;
     }
 
     // Si la méthode de la requête n'est pas POST, renvoyer une erreur
-    httpd_resp_send_err(req, HTTPD_405_METHOD_NOT_ALLOWED, "Méthode non autorisée");
+    httpd_resp_send_err(req, HTTPD_405_METHOD_NOT_ALLOWED, "Methode non autorisee");
     return ESP_FAIL;
 }
 

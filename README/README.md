@@ -11,3 +11,12 @@ Sinon:
  - selectionner "Download ESP-IDF" en renseignant ce chemin pour l'installation : "C:\esp\esp-idf"
 
 
+Pour choisir entre les capteurs réel de la B3 ou les sinus simulé par l'ESP32. 
+	- Il faut aller dans "project_defines.h" et selectionner le define à garder entre
+		#define LSL_FOR_B3
+		#define LSL_FOR_SIMULATION 
+	Commenter le define que vous ne souhaitez pas selectionner. 
+
+Pour retirer la fonctionnalité de Pull request des stream, il suffit de commenter le define 
+	#define ACTIVATE_PULL_REQUEST dans le fichier "project_defines.h"
+

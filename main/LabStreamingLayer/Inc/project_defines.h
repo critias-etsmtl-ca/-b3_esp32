@@ -1,0 +1,7 @@
+
+#define ACTIVATE_PULL_REQUEST
+
+/* UNCOMMENT ONE THEM */
+//#define LSL_FOR_SIMULATION
+
+#define LSL_FOR_B3

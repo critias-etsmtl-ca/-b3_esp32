@@ -58,7 +58,9 @@ void app_main()
 
 	    wifi_init_sta();
 
+		#ifdef ACTIVATE_PULL_REQUEST
 	    start_webserver();
+		#endif
 
 
 
@@ -89,6 +91,7 @@ void app_main()
 		xTaskCreatePinnedToCore(&tcp_server_task,"tcp_server_task",4096,NULL,5,NULL,0);
 		xTaskCreatePinnedToCore(&time_sync_task, "time_sync", 4096, NULL, 23, NULL,1); 	//Start Synchronization
 		xTaskCreatePinnedToCore(&rx_task, "rx_task", 4096, NULL, 23,NULL,0);
+
 		/*************************** Creation des taches RX,UDP,TCP et TIME_SYNC *********************************************/
 
 		vTaskDelete(NULL);

@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include "esp_http_server.h"
+#include "project_defines.h"
 
-/* Endpoint pour la requête spécifique */
+// ENDPOINT FOR PULL REQUEST
 #define PULL_REQUEST_ENDPOINT "/pull-request"
-
+// ENDPOINT FOR STOP PULL REQUEST
 #define PULL_STOP_REQUEST_ENDPOINT "/pull-stop"
 
 

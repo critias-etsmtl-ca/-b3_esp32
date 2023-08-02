@@ -34,8 +34,8 @@ void lsl_info_constructor (lsl_info_t *lsl_info_s,
 
 	lsl_info_s->created_at= esp_timer_get_time();
 
-	strcpy(lsl_info_s->session_id,LSL_SESSION);
-	strcat(lsl_info_s->session_id,DEVICE_ID);
+	strcpy(lsl_info_s->session_id,get_ip());
+	//strcat(lsl_info_s->session_id,DEVICE_ID);
 
 
 	strcpy(lsl_info_s->hostname,LSL_HOSTNAME);

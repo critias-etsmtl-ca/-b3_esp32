@@ -1,8 +1,10 @@
 #include "wifi_config.h"
 
 static int s_retry_num = 0;
-char *ip4;
+char *ip;
 char *ip6;
+
+ip4_addr_t ip_address;
 
 static const char *TAG="WIFI_CONFIG";
 
@@ -32,8 +34,12 @@ static void event_handler(void* arg, esp_event_base_t event_base,int32_t event_i
     else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP)
     {
         ip_event_got_ip_t* event = (ip_event_got_ip_t*) event_data;
-        ESP_LOGI(TAG, "got ip:" IPSTR, IP2STR(&event->ip_info.ip));
-        ip4 = IPSTR;
+        ip4_addr_copy(ip_address, event->ip_info.ip);
+        char ip_str[16]; // As the format "xxx.xxx.xxx.xxx" requires 15 characters + 1 for the null terminator
+        sprintf(ip_str, IPSTR, IP2STR(&ip_address));
+
+        ESP_LOGI(TAG, "got ip: %s" ,ip_str);
+        ip = ip_str;
         s_retry_num = 0;
         xEventGroupSetBits(s_wifi_event_group, _WIFI_CONNECTED_BIT);
     }
@@ -117,5 +123,5 @@ void wifi_init_sta(void)
 
 char* get_ip(void)
 {
-	return ip4;
+	return ip;
 }

@@ -267,15 +267,19 @@ void stream_data_task(void * data){ //task creat and delete by the socket connec
 					memcpy(&sample_buffer[offset_b+9+(t*2)] ,&lsl_sinus_simulation[t],2);
 				#endif
 
-				#ifdef LSL_FOR_B3
+					#ifdef LSL_FOR_B3
 					memcpy(&sample_buffer[offset_b+9+(t*2)] ,&sensors_data[t],2);
-				#endif
+					#endif
 			}
 
 
 			offset_b+=sample;
 		}
-		 if (pull_flag) { send(sock,sample_buffer,nb_read,0); };
+		 #ifdef ACTIVATE_PULL_REQUEST
+		 if (pull_flag) { send(sock,sample_buffer,nb_read,0); }
+		 #else
+		 send(sock,sample_buffer,nb_read,0);
+		 #endif
 
 
 		offset_b = 0;
