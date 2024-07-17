@@ -14,7 +14,7 @@
 
 
 /*-----------  Config WIFI  ----------*/
-#define _ESP_WIFI_SSID      "CritiasLSL2.4GHz"
+#define _ESP_WIFI_SSID      "B3"
 #define _ESP_WIFI_PASS      ""
 #define _ESP_MAXIMUM_RETRY  5
 

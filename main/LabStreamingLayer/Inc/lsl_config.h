@@ -33,7 +33,7 @@ typedef struct {
 
 #define LSL_DISCOVERY_PORT 16571 //UDP port for discovery 
 
-#define	DEVICE_ID "0"  //Device ID : in case of multiples devices with the same name
+#define	DEVICE_ID "9"  //Device ID : in case of multiples devices with the same name
 /*LSL info*/
 #define LSL_NAME "B3 S"
 #define LSL_TYPE "audio"
