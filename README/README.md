@@ -20,3 +20,20 @@ Pour choisir entre les capteurs réel de la B3 ou les sinus simulé par l'ESP32.
 Pour retirer la fonctionnalité de Pull request des stream, il suffit de commenter le define 
 	#define ACTIVATE_PULL_REQUEST dans le fichier "project_defines.h"
 
+
+Install VS code
+Search *ESP-IDF* in extension, click install
+Choose version 
+Choose the latest version 
+Si le driver ne s'installe pas correctement:
+Telecharger le driver :
+https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads
+Esxtraire le driver dans un dossier
+Aller dans gestionnaire de peripherique
+Faire un clic droit sur le peripherique qui s'est mal installer et selectionner mettre a jour le pilote
+Choisir mettre a jour un driver present sur le PC et naviguer vers le dossier 
+Maintenant le drivers devrait fonctionner et vous devriez être capable de voir votre ESP32 dans le COM port
+
+Dans ESP32-Device Target choisir esp32s3
+Puis ESP-PROG
+Build votre projet

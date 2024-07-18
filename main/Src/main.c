@@ -29,17 +29,17 @@ void uart_init(void);
 /**
  * @brief Initialisation de l'interface UART.
  *
- * Cette fonction configure les paramètres de communication de l'interface UART (UART_NUM_1) avec les valeurs suivantes :
+ * Cette fonction configure les paramï¿½tres de communication de l'interface UART (UART_NUM_1) avec les valeurs suivantes :
  * - Baud rate : 115200
  * - Data bits : 8 bits
- * - Parity : Désactivé
+ * - Parity : Dï¿½sactivï¿½
  * - Stop bits : 1 bit
- * - Contrôle de flux matériel : Désactivé
+ * - Contrï¿½le de flux matï¿½riel : Dï¿½sactivï¿½
  * - Source d'horloge : Horloge externe (XTAL)
  *
- * Elle installe ensuite le pilote UART avec une taille de tampon de réception de `RX_BUF_SIZE * 2` et sans gestion de l'inversion de contrôle.
+ * Elle installe ensuite le pilote UART avec une taille de tampon de rï¿½ception de `RX_BUF_SIZE * 2` et sans gestion de l'inversion de contrï¿½le.
  *
- * Enfin, elle configure les broches pour l'interface UART (UART_NUM_1) avec les numéros suivants :
+ * Enfin, elle configure les broches pour l'interface UART (UART_NUM_1) avec les numï¿½ros suivants :
  * - Broche TX : GPIO 17
  * - Broche RX : GPIO 18
  * - Broche RTS : GPIO 20
@@ -65,12 +65,12 @@ void uart_init(void){
 /**
  * @brief Fonction principale (main) du programme.
  *
- * Cette fonction est appelée au démarrage du microcontrôleur ESP32. Elle initialise l'interface UART, l'interface WiFi et la mémoire non volatile (NVS).
- * Ensuite, elle crée plusieurs tâches pour gérer les communications UDP, TCP, la synchronisation de l'heure et la réception des données UART.
- * Elle démarre également un serveur web si la macro `ACTIVATE_PULL_REQUEST` est définie.
- * Enfin, elle construit les fichiers XML pour les informations LSL et démarre les tâches correspondantes.
+ * Cette fonction est appelï¿½e au dï¿½marrage du microcontrï¿½leur ESP32. Elle initialise l'interface UART, l'interface WiFi et la mï¿½moire non volatile (NVS).
+ * Ensuite, elle crï¿½e plusieurs tï¿½ches pour gï¿½rer les communications UDP, TCP, la synchronisation de l'heure et la rï¿½ception des donnï¿½es UART.
+ * Elle dï¿½marre ï¿½galement un serveur web si la macro `ACTIVATE_PULL_REQUEST` est dï¿½finie.
+ * Enfin, elle construit les fichiers XML pour les informations LSL et dï¿½marre les tï¿½ches correspondantes.
  *
- * Remarque : Cette fonction ne se termine jamais, car elle contient des tâches qui s'exécutent en arrière-plan.
+ * Remarque : Cette fonction ne se termine jamais, car elle contient des tï¿½ches qui s'exï¿½cutent en arriï¿½re-plan.
  */
 void app_main()
 {
