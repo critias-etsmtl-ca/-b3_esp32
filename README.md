@@ -3,19 +3,88 @@ B3 ESP32 Library
 
 **Purpose**: This library allows you to enable the streaming of the live data  over wifi using [Lab Streamin Layer (LSL)](https://labstreaminglayer.org/#/) protocol.
 
-**Note**: These instructions were based on  *Visual Studio Code 1.90.0* and *ESP-IDF v4.4.8* installed on a Windows 10 PC. If you have different versions of either of these or have downloaded different versions, the program may or may not function as expected. For exemple, *ESP-IDF v5.2.2* isn't working properly with that code.
+**Note**: These instructions were based on  *ESP-IDF v4.4.8* installed on a Windows 10 PC. 
+          This specific version is required to make the streaming Process Possible.
 
-Requirements
-------------
+# **Setting Up the Environment**
 
-**Visual Studio  Code**:  We are using visual studio code to program our ESP32, you need to download and install the latest version of [Visual Studio Code](https://code.visualstudio.com/download). 
+Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 4.1:
 
-**ESP-IDF v4.4.8**: Once VS Code is installed, you need to install *ESP-IDF* Extension of VS Code :
-- Open the *Extensions* button on top left of VS Code window or do (Ctrl+Shift+X)
-- Search for *ESP-IDF* in the search bar
-- Click on *Install* 
-- You can now select the *EXPRESS* setup mode on the ESP-IDF Setup page
-- Select the ESP-IDF version **v4.4.8(release version)**
+---
+
+## **1. Install VS Code**
+   Download and install VS Code:  
+   [Download VS Code](https://code.visualstudio.com/docs/setup/windows)
+
+
+---
+
+### **2. Install and configure ESP-IDF**
+
+
+### LSL for ESP32S3 (Developed September 2024)
+
+**Note**: intil 2024-Sep, The LSL for ESP32S3 does not work with the latest versions of ESP-IDF. It has been tested multiple times without success in establishing a connection. Additionally, when using VS Code, ESP-IDF 4.4.8 witch is working with LSL is not accessible from the menu, so an alternative method is required to use this version.
+
+#### Steps to Install ESP-IDF V4.4.8
+
+1. **Download ESP-IDF V4.4.8**  
+   Access the download link: [ESP-IDF V4.4.8](https://dl.espressif.com/dl/esp-idf/).
+
+2. **Install ESP-IDF V4.4.8**  
+   - Run the downloaded executable file.
+   - Select your preferred language (e.g., English) and press OK.
+   - Accept the agreement and continue by clicking "Next" repeatedly (do not change any settings).
+   - Click "Install" to proceed with the installation.  
+     ESP-IDF V4.4.8 will be installed in the following directory:  
+     `C:\Espressif\frameworks\esp-idf-v4.4.8`.
+
+3. **Configure ESP-IDF in VS Code**  
+   - Open VS Code.
+   - Click on the **ESPRESSIF** icon in the side panel.
+   - Select **Configure ESP-IDF extension** and choose the **Express** option.
+   - In the **Select ESP-IDF version** step, choose **Find ESP-IDF in your system**.
+   - For **Enter ESP-IDF directory (IDF_PATH)**, input the path from the installation process:  
+     `C:\Espressif\frameworks\esp-idf-v4.4.8`.
+   - Click **Install** to finalize the configuration.
+
+4. **Restart VS Code**  
+   After completing the setup, close and reopen VS Code.
+
+---
+
+### **3. Install Git**  
+This step is necessary only if you plan to use **GitLab** for this project.
+
+1. **Download and Install Git**:  
+   [Download Git](https://git-scm.com/downloads/win)
+2. Follow the installation wizard and select the **default settings**.
+
+---
+
+### **4. Download the Project**
+
+#### **A. Using GitLab**
+a. **Access the Project Repository**:  
+   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_esp32)
+
+b. **Clone the Repository Using VS Code**:
+   - Go to the repository page.
+   - Click on **Code** and select **HTTPS**.
+   - In your browser, use the **Open with VS Code** option.
+   - Choose a folder where you want to clone the project. Once selected, VS Code will provide the following options:
+     - **Open**: Opens the project in the current window.
+     - **Open in New Window**: Opens the project in a new VS Code window.
+     - **Add to Workspace**: Adds the project to your existing workspace.
+
+#### **B. Without GitLab**
+a. **Access the Project Repository**:  
+   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_esp32)
+
+b. **Download the Repository as a ZIP File**:
+   - Go to the repository page.
+   - Click **Code** and select **Download ZIP**.
+   - Extract the ZIP file to your desired location.  
 
 **CP210x USB to UART Bridge VCP Drivers**: Once both of these components are installed, you can use the UART USB port of the ESP32 and connect it to a USB port of you PC. Windows may or may not install the drivers properly. 
 
@@ -26,18 +95,9 @@ You can verify in the windows peripheral manager that your board appears as a co
 - Choose the option to find it on your PC
 - Navigate to the folder where you unzipped your files and click *Next*
 
-Accessing B3_ESP32 code
-------------
-
-**Know GitHub?**:  If you know GitHub, go ahead and fork this repo and clone it to your local computer.  
-
-**Don't Know GitHub?**: If you don't know GitHub, no problem!  You can download this library as a ZIP file.  Click on the blue  button that says "Code".  You can then select "Download source code Zip".  Once the download is complete, I'd unzip the files and put them where you want on your computer. 
 
 
-Programming your ESP32
-------------------
-
-Open or restart the VS Code and open the folder B3_ESP32.
+# **Modify Parameters**
 
 Modify the file *wifi_config.h* to indicate your wifi access point credential:
 
