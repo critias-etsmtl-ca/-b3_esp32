@@ -25,10 +25,10 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
 
 #### Steps to Install ESP-IDF V4.4.8
 
-1. **Download ESP-IDF V4.4.8**  
+a. **Download ESP-IDF V4.4.8**  
    Access the download link: [ESP-IDF V4.4.8](https://dl.espressif.com/dl/esp-idf/).
 
-2. **Install ESP-IDF V4.4.8**  
+b. **Install ESP-IDF V4.4.8**  
    - Run the downloaded executable file.
    - Select your preferred language (e.g., English) and press OK.
    - Accept the agreement and continue by clicking "Next" repeatedly (do not change any settings).
@@ -36,7 +36,7 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
      ESP-IDF V4.4.8 will be installed in the following directory:  
      `C:\Espressif\frameworks\esp-idf-v4.4.8`.
 
-3. **Configure ESP-IDF in VS Code**  
+c. **Configure ESP-IDF in VS Code**  
    - Open VS Code.
    - Click on the **ESPRESSIF** icon in the side panel.
    - Select **Configure ESP-IDF extension** and choose the **Express** option.
@@ -47,7 +47,7 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
       'C:\<USERNAME>\.espressif' 
    - Click **Install** to finalize the configuration.
 
-4. **Restart VS Code**  
+d. **Restart VS Code**  
    After completing the setup, close and reopen VS Code.
 
 ---
