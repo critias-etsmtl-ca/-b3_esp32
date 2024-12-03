@@ -12,7 +12,7 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
 
 ---
 
-## **1. Install VS Code**
+### **1. Install VS Code**
    Download and install VS Code:  
    [Download VS Code](https://code.visualstudio.com/docs/setup/windows)
 
