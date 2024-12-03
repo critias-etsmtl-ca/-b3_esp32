@@ -21,9 +21,6 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
 
 ### **2. Install and configure ESP-IDF**
 
-
-### LSL for ESP32S3 (Developed September 2024)
-
 **Note**: intil 2024-Sep, The LSL for ESP32S3 does not work with the latest versions of ESP-IDF. It has been tested multiple times without success in establishing a connection. Additionally, when using VS Code, ESP-IDF 4.4.8 witch is working with LSL is not accessible from the menu, so an alternative method is required to use this version.
 
 #### Steps to Install ESP-IDF V4.4.8
