@@ -85,6 +85,8 @@ b. **Download the Repository as a ZIP File**:
    - Click **Code** and select **Download ZIP**.
    - Extract the ZIP file to your desired location.  
 
+### **5. install the required driver**
+
 **CP210x USB to UART Bridge VCP Drivers**: Once both of these components are installed, you can use the UART USB port of the ESP32 and connect it to a USB port of you PC. Windows may or may not install the drivers properly. 
 
 You can verify in the windows peripheral manager that your board appears as a com port. If it's not, you need to follow these steps:
@@ -93,7 +95,6 @@ You can verify in the windows peripheral manager that your board appears as a co
 - Go to windows peripheral manager and make a right click on the proper device
 - Choose the option to find it on your PC
 - Navigate to the folder where you unzipped your files and click *Next*
-
 
 
 # **Modify Parameters**
@@ -110,6 +111,8 @@ You can also modify the file *lsl_config.h* to change the device ID associated t
 ```cpp
 #define	DEVICE_ID "9" 
 ```
+
+# **Configuration and flashing**
 
  Before you can compile programs, you will need to tell the VS Code that you want to program for *ESP32-S3*. You can find a button on the bottom of VS Code *ESP-IDF: Set Espressif Target Device*(Chip pictogram), choose *esp32s3* and then *ESP32-S3 chip (via ESP-PROG)*.
 
